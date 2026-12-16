@@ -57,8 +57,13 @@ load_dotenv(override=True)
 client = AsyncOpenAI(base_url=os.getenv("GROQ_BASE_URL"), api_key=os.getenv("GROQ_API_KEY"))
 MODEL = os.getenv("GROQ_MODEL")
 
-PROMPT_FILE = Path(__file__).parent / "prompts" / "classify_v4.txt"
+PROMPT_FILE = Path(__file__).parent / "prompts" / "classify_v5.txt"
 SYSTEM = PROMPT_FILE.read_text(encoding="utf-8")
+
+
+@app.get("/prompt")
+def prompt():
+    return {"file": PROMPT_FILE.name}
 
 class Complaint(BaseModel):
     text:str = Field(min_length=10)
